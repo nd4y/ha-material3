@@ -147,6 +147,7 @@ Changes go through a branch and pull request. Run `npm version patch --no-git-ta
 When climate control is temporarily unavailable, the device header shows its status without moving the regulators. Open the device settings menu for emergency stop and recovery checks. Recovery is disabled until the controller is ready to accept it; opening the menu itself never sends a command.
 
 See [quick control configuration](docs/QUICK_CONTROLS.md) for device metadata, native Auto modes and server-enforced manual locks. Available since v0.6.0.
+
 # Direct controls and quick access
 
 See [responsive controls](docs/quick-access.md) for direct HA/manual/device
@@ -155,3 +156,9 @@ The [100 named climate scenarios](docs/climate-100-scenarios.md) run in CI in
 addition to the existing exhaustive policy matrices.
 
 See [hold actions and reachable sheets](docs/hold-actions.md) for release-to-confirm controls and mobile popup ergonomics.
+
+## Development standard
+
+This repository adopts version 0.4.0 of the shared development standard. Read the [English guide](docs/en/development-standard.md) or [Russian guide](docs/ru/development-standard.md). The local toolkit checks staged secrets, changed-file formatting and bilingual documentation before merge. Existing product CI remains in place. Adoption is in progress; product acceptance and legacy-document translation are recorded separately in .repo-policy.json.
+
+When editing the controls above, run the [card and browser checks](docs/en/development-standard.md#card-and-browser-checks) alongside the repository checks.
