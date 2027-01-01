@@ -40,3 +40,16 @@ Update by generating a new versioned kit and a reviewed PR. Verify every lock ha
 ## Acceptance record
 
 Record commit/digest, environment, command, date and result for CI, clean bootstrap, release/install/upgrade, runtime, full history, full formatting, presentation and relevant profiles. PASS needs evidence; NOT_APPLICABLE needs a reason. NOT_VERIFIED stays visible and cannot become a compliance claim.
+
+## Card and browser checks
+
+Run these commands from a clean checkout with Node.js 24 and Python 3. Use a disposable Python environment.
+
+```sh
+npm ci
+python3 -m pip install -r tests/controller/requirements.txt
+npm run check
+git diff --exit-code -- dist themes
+```
+
+The [product workflow](../../.github/workflows/check.yml) also runs browser tests, including the journal, sensor charts, mobile actions and hold gestures. Check both jobs against the latest PR commit. A push to main verifies the build. Publishing requires a separate version tag.
